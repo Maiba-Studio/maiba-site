@@ -83,11 +83,22 @@ export default function AboutSection() {
   }, []);
 
   return (
-    <section id="about" className="relative py-32">
+    <section id="about" className="relative pb-16">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-px bg-gradient-to-r from-transparent via-malamaya-border to-transparent" />
 
+      <div className="mb-16 grid bg-[#f3dfc6] text-[#130f0c] md:grid-cols-[58%_42%]">
+        <div className="min-h-48 bg-[url('/images/eye.webp')] bg-cover bg-center" />
+        <div className="p-8 md:p-[4vw]">
+          <p className="mb-4 font-mono text-sm uppercase tracking-widest text-[#952511]">The Studio</p>
+          <h2 className="font-display text-5xl leading-[0.98] tracking-tight md:text-[min(5.5vw,6rem)]">
+            To change.<br />To differ.<br />To deviate.
+          </h2>
+          <a className="mt-6 inline-block underline underline-offset-4" href="#origin">Our story ↓</a>
+        </div>
+      </div>
+
       {/* Origin */}
-      <div className="max-w-3xl mx-auto px-6 mb-32">
+      <div id="origin" className="max-w-3xl mx-auto px-6 mb-32">
         <motion.div {...fadeUp}>
           <p className="text-maiba-red text-xs tracking-[0.3em] uppercase mb-8">
             {content.originTitle}

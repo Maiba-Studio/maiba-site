@@ -166,7 +166,7 @@ export default function ContactSection() {
                 onChange={(e) => setName(e.target.value)}
                 required
                 disabled={sending}
-                className="w-full bg-transparent border-b border-malamaya-border px-0 py-3 text-foreground focus:border-maiba-red focus:outline-none transition-colors placeholder:text-malamaya-border disabled:opacity-50"
+                className="w-full bg-transparent border-b border-malamaya-border px-0 py-3 text-foreground focus:border-maiba-red focus:outline-none transition-colors placeholder:text-malamaya/80 disabled:opacity-50"
                 placeholder="Your name, alias, or sigil"
               />
             </div>
@@ -181,7 +181,7 @@ export default function ContactSection() {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 disabled={sending}
-                className="w-full bg-transparent border-b border-malamaya-border px-0 py-3 text-foreground focus:border-maiba-red focus:outline-none transition-colors placeholder:text-malamaya-border disabled:opacity-50"
+                className="w-full bg-transparent border-b border-malamaya-border px-0 py-3 text-foreground focus:border-maiba-red focus:outline-none transition-colors placeholder:text-malamaya/80 disabled:opacity-50"
                 placeholder="Where to send the signal"
               />
             </div>
@@ -196,7 +196,7 @@ export default function ContactSection() {
                 onChange={(e) => setMessage(e.target.value)}
                 required
                 disabled={sending}
-                className="w-full bg-transparent border-b border-malamaya-border px-0 py-3 text-foreground focus:border-maiba-red focus:outline-none transition-colors resize-none placeholder:text-malamaya-border disabled:opacity-50"
+                className="w-full bg-transparent border-b border-malamaya-border px-0 py-3 text-foreground focus:border-maiba-red focus:outline-none transition-colors resize-none placeholder:text-malamaya/80 disabled:opacity-50"
                 placeholder="What are you building? What keeps you up at night?"
               />
             </div>
@@ -231,7 +231,7 @@ export default function ContactSection() {
             </motion.button>
 
             {RECAPTCHA_SITE_KEY && (
-              <p className="text-malamaya-border/60 text-[10px] text-center leading-relaxed">
+              <p className="text-malamaya text-[10px] text-center leading-relaxed">
                 Protected by reCAPTCHA.{" "}
                 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="underline hover:text-malamaya transition-colors">Privacy</a>
                 {" & "}

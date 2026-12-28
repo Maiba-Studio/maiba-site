@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-midnight: #141414;
+  --color-midnight: #100e0d;
   --color-maiba-red: #f23d3d;
   --color-maiba-red-glow: #f23d3d66;
-  --color-malamaya: #6b6b6b;
-  --color-malamaya-light: #999999;
+  --color-malamaya: #bcb2a5;
+  --color-malamaya-light: #d1c5b6;
   --color-malamaya-border: #2a2a2a;
   --color-bone: #e8e0d4;
-  --color-foreground: #ededed;
-  --color-background: #141414;
+  --color-foreground: #f4e7d3;
+  --color-background: #100e0d;
 
   --font-sans: var(--font-inter);
   --font-display: var(--font-recoleta);
@@ -55,7 +55,7 @@ body {
   inset: 0;
   z-index: 9998;
   pointer-events: none;
-  background: radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, 0.6) 100%);
+  background: radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, 0.12) 100%);
 }
 
 /* Moth mode (accessibility grayscale + indigo) */
@@ -314,4 +314,9 @@ select.admin-input option {
 }
 .site-rich-text--accent p {
   margin: 0.85em 0;
+}
+
+html { scroll-padding-top: 76px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
