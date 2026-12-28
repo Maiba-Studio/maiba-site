@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import MothSvg from "@/components/MothSvg";
 import { useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
@@ -48,6 +49,7 @@ export default function AdminLogin() {
         className="w-full max-w-sm"
       >
         <div className="text-center mb-10">
+          <div className="mb-6"><MothSvg size={86} /></div>
           <h1 className="font-display text-3xl mb-2 text-foreground">
             Maiba Studio
           </h1>

@@ -80,7 +80,7 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.png", type: "image/png" },
+      { url: "/maiba-moth.svg", type: "image/svg+xml" },
     ],
     apple: "/apple-touch-icon.png",
   },

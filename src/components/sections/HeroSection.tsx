@@ -42,10 +42,10 @@ export default function HeroSection({ hasWork }: { hasWork: boolean }) {
         </a>
       </div>
       <figure className="relative mix-blend-screen mt-6 -mx-3 md:mx-0 md:mt-0 md:-ml-[8%]">
-        <Image src="/images/moth.webp" alt="An engraved moth against a vermilion sun" width={1536} height={1024}
-          preload sizes="(min-width: 1280px) 760px, (min-width: 768px) 60vw, 100vw" className="w-full motion-safe:transition-transform motion-safe:duration-700 motion-safe:hover:-rotate-2" />
-        <figcaption className="mt-2 ml-3 font-mono text-xs uppercase tracking-widest md:absolute md:bottom-0 md:ml-12">
-          Fig. 01 / Be moth. Seek light.
+        <Image src="/images/moth.webp" alt="An engraved tropical swallowtail moth against a vermilion sun" width={1536} height={1024}
+          preload sizes="(min-width: 1280px) 760px, (min-width: 768px) 60vw, 100vw" className="w-full motion-safe:transition-transform motion-safe:duration-700 motion-safe:hover:scale-[1.025]" />
+        <figcaption className="mt-2 ml-3 font-mono text-xs uppercase tracking-widest md:absolute md:bottom-0 md:ml-4">
+          Fig. 01 / Lyssa zampa
         </figcaption>
       </figure>
     </section>

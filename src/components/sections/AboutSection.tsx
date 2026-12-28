@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
@@ -136,9 +137,9 @@ export default function AboutSection() {
             onClick={() => setShowAlterEgo((current) => !current)}
             aria-pressed={showAlterEgo}
             aria-label={content.alterEgoName + " alter ego"}
-            className="group mb-8 grid w-full items-center gap-6 border-y border-bone/40 py-6 text-left sm:grid-cols-[42%_1fr]"
+            className="group mb-8 grid w-full items-center gap-6 border-y border-bone/40 py-9 text-center sm:text-left sm:grid-cols-[42%_1fr]"
           >
-            <span className="relative block aspect-[3/2] w-full overflow-hidden sm:aspect-square">
+            <span className="relative mx-auto block aspect-square w-56 max-w-full overflow-hidden rounded-full ring-1 ring-maiba-red/65 ring-offset-8 ring-offset-midnight sm:w-64">
               {[content.founderImage, content.alterEgoImage].map((src, index) => (
                 <span key={index} className={"absolute inset-0 motion-safe:transition-opacity motion-safe:duration-500 " +
                   (index === Number(showAlterEgo) ? "opacity-100" : "opacity-0")}
@@ -187,16 +188,17 @@ export default function AboutSection() {
               </p>
             </div>
           )}
+          <Link href="/el" className="mt-6 inline-block border-b border-maiba-red py-2">Meet {content.founderName} ↗</Link>
         </motion.div>
       </div>
 
       {/* Studio Ethos */}
       <div className="max-w-3xl mx-auto px-6">
         <motion.div {...fadeUp}>
-          <p className="text-maiba-red text-xs tracking-[0.3em] uppercase mb-12 text-center">
+          <p className="text-maiba-red text-xs tracking-[0.3em] uppercase mb-6 font-mono">
             {content.ethosTitle}
           </p>
-          <div className="flex flex-col items-center gap-6">
+          <div className="divide-y divide-bone/20 border-y border-bone/25">
             {content.ethosList.map((line, i) => (
               <motion.div
                 key={i}
@@ -204,10 +206,10 @@ export default function AboutSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.15, duration: 0.6 }}
-                className="flex items-center gap-4"
+                className="flex items-center gap-6 py-5"
               >
-                <MothSvg size={16} animate={false} />
-                <span className="font-accent italic text-bone/90 text-lg md:text-xl">
+                <MothSvg size={36} />
+                <span className="font-display text-bone text-2xl md:text-3xl">
                   {line}
                 </span>
               </motion.div>

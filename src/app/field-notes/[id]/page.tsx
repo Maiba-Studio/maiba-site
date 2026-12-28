@@ -1,3 +1,4 @@
+import MothSvg from "@/components/MothSvg";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -6,14 +7,7 @@ import { getSession } from "@/lib/auth";
 import { getEntry } from "@/lib/data";
 import { prepareFieldNoteBody } from "@/lib/sanitize";
 
-const tagColors: Record<string, string> = {
-  drawing: "text-amber-400 border-amber-400/30",
-  log: "text-emerald-400 border-emerald-400/30",
-  code: "text-sky-400 border-sky-400/30",
-  create: "text-pink-400 border-pink-400/30",
-  vision: "text-maiba-red border-maiba-red/30",
-  shadow: "text-purple-400 border-purple-400/30",
-};
+const tagStyle = "text-bone border-maiba-red/60";
 
 const siteUrl = "https://maiba.studio";
 
@@ -115,7 +109,7 @@ export default async function FieldNotePage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
-      <div className="max-w-3xl mx-auto">
+      <div className="max-w-4xl mx-auto">
         <div className="mb-12">
           <Link
             href="/#archive"
@@ -125,16 +119,17 @@ export default async function FieldNotePage({ params }: Props) {
           </Link>
         </div>
 
-        <header className="mb-8">
+        <header className="folio mt-8 mb-10">
+          <div className="imprint"><MothSvg /> Maiba Studio / Field Notes</div>
           <div className="flex items-center gap-3 mb-4">
             <span
               className={`text-[10px] tracking-widest uppercase px-2 py-0.5 border rounded-sm ${
-                tagColors[entry.tag] || "text-malamaya border-malamaya-border"
+                tagStyle
               }`}
             >
               {entry.tag}
             </span>
-            <time className="text-malamaya-border text-xs" dateTime={entry.date}>
+            <time className="text-malamaya text-xs" dateTime={entry.date}>
               {entry.date}
             </time>
           </div>
@@ -145,7 +140,7 @@ export default async function FieldNotePage({ params }: Props) {
             </p>
           )}
 
-          <h1 className="font-display text-3xl md:text-5xl mb-4">
+          <h1 className="font-display text-4xl md:text-6xl mb-4">
             {entry.title}
           </h1>
 
@@ -170,7 +165,7 @@ export default async function FieldNotePage({ params }: Props) {
 
         {entry.body && (
           <div
-            className="field-note-body mb-12 text-base"
+            className="field-note-body mb-12 text-lg"
             dangerouslySetInnerHTML={{ __html: prepareFieldNoteBody(entry.body) }}
           />
         )}

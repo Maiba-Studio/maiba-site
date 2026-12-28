@@ -14,6 +14,7 @@ export default function CursorTrail() {
   const [counter, setCounter] = useState(0);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse)").matches) return;
     let lastTime = 0;
     const handleMove = (e: MouseEvent) => {
       const now = Date.now();

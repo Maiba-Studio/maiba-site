@@ -3,6 +3,7 @@
 import { useEffect, useState, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import MothSvg from "./MothSvg";
 import Lamp from "./Lamp";
 import { X } from "lucide-react";
 
@@ -47,7 +48,7 @@ export default function Footer() {
         if (data.ritual) {
           const first6 = data.ritual.lines.slice(0, 6);
           setRitual({
-            title: ":: The Ritual ::",
+            title: data.ritual.title || defaultRitual.title,
             lines: first6,
             accentLines: data.ritual.accentLines || [],
             closingAttribution: data.ritual.closingAttribution || defaultRitual.closingAttribution,
@@ -57,9 +58,9 @@ export default function Footer() {
       .catch(() => {});
   }, []);
 
-  const handleKeyDown = useCallback(
-    (e: KeyboardEvent) => {
-      if (e.key === KONAMI[konamiIndex]) {
+  const advanceSequence = useCallback(
+    (key: string) => {
+      if (key === KONAMI[konamiIndex]) {
         const next = konamiIndex + 1;
         if (next === KONAMI.length) {
           setRitualUnlocked(true);
@@ -75,9 +76,17 @@ export default function Footer() {
   );
 
   useEffect(() => {
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [handleKeyDown]);
+    const listen = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLElement && e.target.closest("input,textarea,[contenteditable]")) return;
+      if (e.key === "Escape") setRitualUnlocked(false);
+      if (KONAMI.includes(e.key)) {
+        if (secretsRevealed && footerRef.current?.contains(document.activeElement)) e.preventDefault();
+        advanceSequence(e.key);
+      }
+    };
+    window.addEventListener("keydown", listen);
+    return () => window.removeEventListener("keydown", listen);
+  }, [advanceSequence, secretsRevealed]);
 
   useEffect(() => {
     if (secretsRevealed) return;
@@ -137,7 +146,8 @@ export default function Footer() {
     <footer ref={footerRef} className="relative border-t border-malamaya-border mt-auto">
       {/* Visible footer */}
       <div className="max-w-7xl mx-auto px-6 py-12">
-        <div className="flex items-center justify-center">
+        <div className="flex flex-col items-center justify-center gap-4">
+          <button aria-label="Follow the moth" aria-expanded={secretsRevealed} onClick={() => setSecretsRevealed(!secretsRevealed)} className="min-h-12 px-5 motion-safe:transition-transform hover:scale-110"><MothSvg size={64} /></button>
           <div className="text-malamaya text-sm">
             &copy; {new Date().getFullYear()} Maiba Studio. Deviant Made.
           </div>
@@ -151,6 +161,9 @@ export default function Footer() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             transition={{ duration: 0.8, ease: "easeOut" as const }}
+            onAnimationComplete={() => {
+              if (secretsRevealed) footerRef.current?.scrollIntoView({ block: "end" });
+            }}
             className="overflow-hidden"
           >
             <div className="border-t border-malamaya-border/20 max-w-7xl mx-auto px-6 py-10">
@@ -159,19 +172,21 @@ export default function Footer() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3, duration: 0.6 }}
-                className="flex justify-center gap-1"
+                className="mx-auto grid max-w-sm grid-cols-4 justify-items-center gap-1 sm:grid-cols-8"
               >
                 {KONAMI.map((key, i) => (
-                  <span
+                  <button
+                    aria-label={key}
+                    onClick={() => advanceSequence(key)}
                     key={i}
-                    className={`text-[10px] w-5 h-5 flex items-center justify-center border rounded ${
+                    className={`text-lg min-w-0 w-11 h-11 flex items-center justify-center border-b hover:text-maiba-red ${
                       i < konamiIndex
                         ? "border-maiba-red text-maiba-red"
-                        : "border-malamaya-border text-malamaya-border"
+                        : "border-bone/30 text-malamaya"
                     } transition-colors duration-300`}
                   >
                     {key === "ArrowUp" ? "↑" : key === "ArrowDown" ? "↓" : key === "ArrowLeft" ? "←" : "→"}
-                  </span>
+                  </button>
                 ))}
               </motion.div>
 
@@ -196,10 +211,10 @@ export default function Footer() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[200] bg-black flex items-center justify-center p-8"
+            className="ritual-surface fixed inset-0 z-[200] overflow-y-auto px-6 py-20"
           >
             <button
-              onClick={() => setRitualUnlocked(false)}
+              autoFocus onClick={() => setRitualUnlocked(false)}
               className="absolute top-6 right-6 text-malamaya hover:text-maiba-red text-sm"
             >
               <X className="w-3.5 h-3.5 inline-block mr-1" strokeWidth={1.5} />
@@ -209,12 +224,13 @@ export default function Footer() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5, duration: 1 }}
-              className="max-w-lg text-center"
+              className="mx-auto max-w-xl text-center"
             >
-              <p className="font-mono text-maiba-red text-xs tracking-widest uppercase mb-8">
+              <MothSvg size={96} />
+              <p className="mt-6 font-mono text-maiba-red text-xs tracking-widest uppercase mb-8">
                 {ritual.title}
               </p>
-              <div className="font-mono text-malamaya-light text-sm leading-8 space-y-4">
+              <div className="font-display text-bone text-2xl md:text-3xl leading-snug">
                 {ritual.lines.map((line, i) =>
                   line === "" ? (
                     <div key={i} className="h-4" />
@@ -227,12 +243,12 @@ export default function Footer() {
                     </p>
                   )
                 )}
-                <p className="mt-8 text-malamaya">{ritual.closingAttribution}</p>
+                <p className="mt-8 font-mono text-sm text-malamaya">{ritual.closingAttribution}</p>
               </div>
               <Link
                 href="/ritual"
                 onClick={() => setRitualUnlocked(false)}
-                className="inline-block mt-12 text-xs text-malamaya-border hover:text-maiba-red transition-colors tracking-widest uppercase"
+                className="inline-block border-b border-maiba-red py-3 mt-8 text-xs text-bone hover:text-maiba-red transition-colors tracking-widest uppercase"
               >
                 Go deeper →
               </Link>

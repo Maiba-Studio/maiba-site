@@ -1,6 +1,8 @@
 "use client";
 
-import { motion } from "framer-motion";
+import Link from "next/link";
+import MothSvg from "@/components/MothSvg";
+import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 
 interface RitualContent {
@@ -39,6 +41,7 @@ const defaults: RitualContent = {
 };
 
 export default function RitualPage() {
+  const reduce = useReducedMotion();
   const [content, setContent] = useState<RitualContent>(defaults);
 
   useEffect(() => {
@@ -51,18 +54,19 @@ export default function RitualPage() {
   }, []);
 
   return (
-    <div className="min-h-screen flex items-center justify-center py-32 px-6">
-      <div className="max-w-lg text-center">
-        <motion.p
+    <div className="ritual-surface min-h-screen px-6 pt-32 pb-20">
+      <div className="mx-auto max-w-3xl text-center">
+        <MothSvg size={105} />
+        <motion.h1
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1 }}
-          className="font-mono text-maiba-red text-xs tracking-[0.4em] uppercase mb-16"
+          className="font-display text-5xl md:text-7xl tracking-tight mt-8 mb-14"
         >
-          {content.title}
-        </motion.p>
+          {content.title.replaceAll("::", "").trim()}
+        </motion.h1>
 
-        <div className="space-y-3">
+        <div className="space-y-2 border-y border-bone/30 py-12">
           {content.lines.map((line, i) => {
             const isAccent = content.accentLines.includes(line);
             const isHighlight = content.highlightLines.includes(line);
@@ -71,14 +75,14 @@ export default function RitualPage() {
                 key={i}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ delay: 0.5 + i * 0.2, duration: 0.8 }}
-                className={`font-mono text-sm leading-7 ${
+                transition={{ delay: reduce ? 0 : Math.min(i * 0.09, 1.6), duration: reduce ? 0 : 0.6 }}
+                className={`font-accent text-balance text-lg md:text-2xl leading-relaxed ${
                   line === ""
-                    ? "h-6"
+                    ? "h-8"
                     : isAccent
-                      ? "text-maiba-red font-bold"
+                      ? "text-maiba-red font-display text-4xl md:text-6xl"
                       : isHighlight
-                        ? "text-foreground"
+                        ? "text-foreground italic"
                         : "text-malamaya-light"
                 }`}
               >
@@ -91,11 +95,12 @@ export default function RitualPage() {
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: content.lines.length * 0.2 + 1, duration: 1 }}
-          className="mt-16 font-mono text-malamaya-border text-xs tracking-widest"
+          transition={{ delay: reduce ? 0 : 1.8, duration: 0.6 }}
+          className="mt-10 font-mono text-malamaya text-xs tracking-widest"
         >
           {content.closingAttribution}
         </motion.p>
+        <Link href="/el" className="mt-12 inline-block border-b border-maiba-red py-2">EL Bonuan · Imagineer ↗</Link>
       </div>
     </div>
   );

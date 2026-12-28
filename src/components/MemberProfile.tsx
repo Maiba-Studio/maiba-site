@@ -1,5 +1,7 @@
 "use client";
 
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import MothSvg from "./MothSvg";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
@@ -7,14 +9,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import type { FieldNote, StudioMember } from "@/lib/data";
 import { SocialIconRenderer } from "@/lib/social-icons";
 
-const tagColors: Record<string, string> = {
-  drawing: "text-amber-400 border-amber-400/30",
-  log: "text-emerald-400 border-emerald-400/30",
-  code: "text-sky-400 border-sky-400/30",
-  create: "text-pink-400 border-pink-400/30",
-  vision: "text-maiba-red border-maiba-red/30",
-  shadow: "text-purple-400 border-purple-400/30",
-};
+const tagStyle = "text-bone border-maiba-red/60";
 
 type WorkEntry = Pick<
   FieldNote,
@@ -29,7 +24,8 @@ export default function MemberProfile({
   selectedWork?: WorkEntry[];
 }) {
   const [showAlterEgo, setShowAlterEgo] = useState(false);
-  const [workIndex, setWorkIndex] = useState(0);
+  const [index, setWorkIndex] = useState(0);
+  const workIndex = index < selectedWork.length ? index : 0;
   const [direction, setDirection] = useState(1);
 
   const canToggle =
@@ -70,11 +66,7 @@ export default function MemberProfile({
   }, [workCount]);
 
   useEffect(() => {
-    setWorkIndex(0);
-  }, [selectedWork]);
-
-  useEffect(() => {
-    if (workCount < 2) return;
+    if (workCount < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = setInterval(advance, 5200);
     return () => clearInterval(timer);
   }, [advance, workCount]);
@@ -111,9 +103,9 @@ export default function MemberProfile({
   };
 
   const Portrait = (
-    <div className="relative mx-auto aspect-square w-56 overflow-hidden rounded-full border border-maiba-red/30 bg-malamaya-border/10 md:w-64">
+    <div className="relative mx-auto aspect-square w-56 overflow-hidden rounded-full ring-1 ring-maiba-red/65 ring-offset-8 ring-offset-midnight md:w-64">
       <AnimatePresence mode="wait">
-        {image ? (
+        {image && !image.endsWith("-placeholder.png") ? (
           <motion.div
             key={active ? "alter-img" : "primary-img"}
             initial={{ opacity: 0, scale: 0.96 }}
@@ -140,7 +132,7 @@ export default function MemberProfile({
             className="absolute inset-0 flex items-center justify-center"
           >
             <span className="text-sm tracking-widest uppercase text-foreground/80">
-              {active ? "Alter Ego" : "Portrait"}
+              <MothSvg size={92} />
             </span>
           </motion.div>
         )}
@@ -163,6 +155,7 @@ export default function MemberProfile({
       />
 
       <div className="mx-auto max-w-5xl">
+        <div className="imprint"><MothSvg /> Studio members / {member.name}</div>
         <section className="grid gap-10 md:grid-cols-[280px_1fr] md:items-center">
           {canToggle ? (
             <button
@@ -173,8 +166,8 @@ export default function MemberProfile({
               aria-label={active ? "Show primary profile" : "Show alter ego profile"}
             >
               {Portrait}
-              <span className="mt-3 block text-center text-[10px] tracking-widest uppercase text-malamaya-border group-hover:text-maiba-red transition-colors">
-                Click to {active ? "return" : "transform"}
+              <span className="mt-3 block text-center text-[10px] tracking-widest uppercase text-malamaya group-hover:text-maiba-red transition-colors">
+                {active ? "Return to " + member.name : "Reveal " + (member.alterEgoName || "alter ego")} ↔
               </span>
             </button>
           ) : (
@@ -254,7 +247,7 @@ export default function MemberProfile({
             }`}
           >
             {showBio && (
-              <div className="rounded-sm border border-malamaya-border/20 bg-white/[0.02] p-6">
+              <div className="border-t border-bone/40 pt-6">
                 <h2 className="font-display text-3xl text-foreground">
                   {member.bioTitle || "Bio"}
                 </h2>
@@ -273,7 +266,7 @@ export default function MemberProfile({
             )}
 
             {showAreas && (
-              <div className="rounded-sm border border-malamaya-border/20 bg-white/[0.02] p-6">
+              <div className="border-t border-bone/40 pt-6">
                 <h2 className="font-display text-3xl text-foreground">
                   {member.areasTitle || "Disciplines"}
                 </h2>
@@ -306,9 +299,7 @@ export default function MemberProfile({
                     className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 md:-translate-x-6 z-20 w-10 h-10 flex items-center justify-center rounded-full border border-malamaya-border/40 text-malamaya hover:text-maiba-red hover:border-maiba-red/40 transition-colors bg-midnight/60 backdrop-blur-sm"
                     aria-label="Previous"
                   >
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                      <path d="M10 3L5 8L10 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
+                    <ChevronLeft size={20} />
                   </button>
                   <button
                     type="button"
@@ -316,9 +307,7 @@ export default function MemberProfile({
                     className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 md:translate-x-6 z-20 w-10 h-10 flex items-center justify-center rounded-full border border-malamaya-border/40 text-malamaya hover:text-maiba-red hover:border-maiba-red/40 transition-colors bg-midnight/60 backdrop-blur-sm"
                     aria-label="Next"
                   >
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                      <path d="M6 3L11 8L6 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
+                    <ChevronRight size={20} />
                   </button>
                 </>
               )}
@@ -357,13 +346,12 @@ export default function MemberProfile({
                             <div className="flex items-center gap-3 mb-3">
                               <span
                                 className={`text-[10px] tracking-widest uppercase px-2 py-0.5 border rounded-sm ${
-                                  tagColors[workEntry.tag] ||
-                                  "text-malamaya border-malamaya-border"
+                                  tagStyle
                                 }`}
                               >
                                 {workEntry.tag}
                               </span>
-                              <span className="text-malamaya-border text-xs">
+                              <span className="text-malamaya text-xs">
                                 {workEntry.date}
                               </span>
                             </div>
@@ -378,7 +366,7 @@ export default function MemberProfile({
                             <p className="text-malamaya text-sm leading-relaxed line-clamp-3 max-w-xl">
                               {workEntry.excerpt}
                             </p>
-                            <span className="inline-block mt-4 text-[10px] tracking-[0.3em] uppercase text-malamaya-border group-hover:text-maiba-red transition-colors">
+                            <span className="inline-block mt-4 text-[10px] tracking-[0.3em] uppercase text-malamaya group-hover:text-maiba-red transition-colors">
                               Read more →
                             </span>
                           </div>

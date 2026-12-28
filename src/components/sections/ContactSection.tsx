@@ -219,10 +219,7 @@ export default function ContactSection() {
                 </>
               ) : (
                 <>
-                  <svg width="16" height="24" viewBox="0 0 16 24" fill="none" className="group-hover:drop-shadow-[0_0_6px_#f23d3d]">
-                    <ellipse cx="8" cy="4" rx="3" ry="4" fill="#ff8c00" className="motion-safe:animate-pulse" />
-                    <rect x="6" y="7" width="4" height="16" rx="1" fill="#e8e0d4" opacity="0.3" />
-                  </svg>
+                  <Flame size={21} className="text-[#ffb45b] group-hover:fill-current" aria-hidden="true" />
                   <span className="text-sm tracking-widest uppercase">Light the Candle</span>
                 </>
               )}

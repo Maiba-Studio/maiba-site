@@ -1,5 +1,6 @@
 "use client";
 
+import MothSvg from "@/components/MothSvg";
 import { useEffect, useState } from "react";
 import AdminShell from "@/components/admin/AdminShell";
 
@@ -37,6 +38,7 @@ export default function AdminDashboard() {
   return (
     <AdminShell>
       <div className="mb-8">
+        <div className="imprint"><MothSvg /> Maiba Studio / Administration</div>
         <h1 className="font-display text-3xl text-foreground">Dashboard</h1>
         <p className="text-malamaya text-sm mt-2">
           Welcome back, keeper.

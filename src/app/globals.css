@@ -14,7 +14,7 @@
   --font-sans: var(--font-inter);
   --font-display: var(--font-recoleta);
   --font-accent: var(--font-playfair);
-  --font-mono: var(--font-geist-mono);
+  --font-mono: ui-monospace, Consolas, monospace;
 }
 
 /* Base styles */
@@ -320,3 +320,36 @@ html { scroll-padding-top: 76px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Shared print details */
+.imprint {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid #ede8dc55;
+  font: 0.75rem/1.6 ui-monospace, Consolas, monospace;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--color-bone);
+}
+.folio h1 { line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; overflow-wrap: anywhere; }
+.field-note-body, .site-rich-text { overflow-wrap: anywhere; }
+.field-note-body { max-width: 68ch; }
+.field-note-body blockquote { font: italic 1.4rem/1.6 var(--font-playfair), serif; }
+.ritual-surface {
+  background: radial-gradient(ellipse at top, #3e1714, transparent 33rem), #100e0d;
+}
+.lucide { stroke-width: 1.5; }
+button:enabled { cursor: pointer; }
+:is(a,button):focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.studio-admin { --color-malamaya-border: #69584e; }
+.studio-admin aside { background: linear-gradient(160deg, #281715, #151211 20rem); }
+.studio-admin h1 { font-size: clamp(2.25rem, 4vw, 3.5rem); line-height: 1.1; letter-spacing: -.035em; }
+.studio-admin :is(label,nav a) { color: #e8e0d4; }
+.studio-admin :is(input:not([type=checkbox]), textarea, select) { border-color: #78665b; background-color: #171412; }
+.studio-admin :is(input, textarea, select):focus { border-color: #f85b51; }
+.studio-admin .text-malamaya-border { color: #bcb2a5; }
+.studio-admin .rounded-sm { border-radius: 0; }
+.studio-admin main > div > .grid > .border { border-top: 1px solid #e43740; background: #1d1816; }

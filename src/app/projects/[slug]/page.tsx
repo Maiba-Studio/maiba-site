@@ -1,3 +1,4 @@
+import MothSvg from "@/components/MothSvg";
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -32,15 +33,16 @@ export default async function ProjectDetailPage({ params }: Props) {
 
   return (
     <main className="min-h-screen px-6 py-28 md:py-36">
-      <div className="mx-auto max-w-3xl">
+      <div className="mx-auto max-w-4xl">
         <Link
           href="/projects"
           className="text-xs tracking-widest uppercase text-malamaya hover:text-maiba-red transition-colors"
         >
-          ← Projects
+          ← All work
         </Link>
 
-        <header className="mt-8 mb-10">
+        <header className="folio mt-8 mb-10">
+          <div className="imprint"><MothSvg /> Maiba Studio / Work</div>
           <h1 className="font-display text-4xl md:text-6xl text-foreground">
             {project.title}
           </h1>

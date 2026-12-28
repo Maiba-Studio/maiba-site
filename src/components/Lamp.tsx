@@ -1,9 +1,11 @@
 "use client";
 
+import { createPortal } from "react-dom";
 import { useState, useRef, useEffect, FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { LAMP_QUOTES } from "@/data/lamp-quotes";
+import MothSvg from "./MothSvg";
 import { X, Flame } from "lucide-react";
 
 function renderQuote(text: string) {
@@ -87,35 +89,23 @@ export default function Lamp() {
       {/* Lamp button */}
       <button
         onClick={() => setOpen(true)}
-        className="group flex items-center gap-2 text-malamaya-border hover:text-maiba-red transition-colors duration-500"
+        className="group flex min-h-11 items-center gap-2 text-bone hover:text-maiba-red transition-colors duration-500"
       >
-        <svg
-          width="14"
-          height="18"
-          viewBox="0 0 14 18"
-          fill="none"
-          className="opacity-50 group-hover:opacity-100 transition-opacity"
-        >
-          <path
-            d="M7 0C4 0 1.5 2.5 1.5 5.5C1.5 7.5 2.5 9.2 4 10.2V13C4 13.6 4.4 14 5 14H9C9.6 14 10 13.6 10 13V10.2C11.5 9.2 12.5 7.5 12.5 5.5C12.5 2.5 10 0 7 0Z"
-            fill="currentColor"
-            opacity="0.4"
-          />
-          <rect x="5" y="15" width="4" height="1" rx="0.5" fill="currentColor" opacity="0.3" />
-          <rect x="5.5" y="17" width="3" height="1" rx="0.5" fill="currentColor" opacity="0.2" />
-        </svg>
+        <Flame size={21} className="text-[#ffb45b] group-hover:fill-current" />
         <span className="text-[10px] tracking-[0.3em] uppercase">Lamp</span>
       </button>
 
       {/* Popup overlay */}
-      <AnimatePresence>
+      {typeof document !== "undefined" && createPortal(<AnimatePresence>
         {open && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.4 }}
-            className="fixed inset-0 z-[200] bg-black/90 backdrop-blur-sm flex items-center justify-center p-6"
+            role="dialog" aria-label="Lamp" aria-modal="true"
+            onKeyDown={(e) => { if (e.key === "Escape") handleClose(); }}
+            className="fixed inset-0 z-[200] bg-black/90 backdrop-blur-sm flex overflow-y-auto px-5 py-16"
             onClick={(e) => {
               if (e.target === e.currentTarget) handleClose();
             }}
@@ -125,7 +115,7 @@ export default function Lamp() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 10, scale: 0.98 }}
               transition={{ duration: 0.4, ease: "easeOut" as const }}
-              className="relative w-full max-w-md"
+              className="relative m-auto w-full max-w-md"
             >
               <button
                 onClick={handleClose}
@@ -135,7 +125,7 @@ export default function Lamp() {
                 Close
               </button>
 
-              <div className="border border-malamaya-border/40 bg-midnight/80 backdrop-blur-md rounded-sm p-8">
+              <div className="ritual-surface border-y border-bone/40 p-6 md:p-9">
                 <motion.div
                   className="absolute -top-16 left-1/2 -translate-x-1/2 w-32 h-32 rounded-full pointer-events-none"
                   style={{
@@ -145,7 +135,8 @@ export default function Lamp() {
                   transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" as const }}
                 />
 
-                <p className="font-display text-xl md:text-2xl text-center mb-8 text-foreground">
+                <div className="mb-6 text-center"><MothSvg size={68} /></div>
+                <p className="font-display text-3xl text-center mb-5 text-foreground">
                   Do you know the light?
                 </p>
 
@@ -157,8 +148,8 @@ export default function Lamp() {
                       value={input}
                       onChange={(e) => setInput(e.target.value)}
                       disabled={checking || isAdmin}
-                      className="w-full bg-transparent border-b border-malamaya-border px-0 py-3 text-foreground focus:border-maiba-red focus:outline-none transition-colors placeholder:text-malamaya-border/60 text-center disabled:opacity-50"
-                      placeholder="Speak..."
+                      className="w-full bg-transparent border-b border-malamaya-border px-0 py-3 text-foreground focus:border-maiba-red focus:outline-none transition-colors placeholder:text-malamaya text-center disabled:opacity-50"
+                      aria-label="Your answer" placeholder="Speak…"
                       autoComplete="off"
                     />
                   </div>
@@ -167,7 +158,7 @@ export default function Lamp() {
                     disabled={checking || isAdmin}
                     whileHover={!checking && !isAdmin ? { scale: 1.02 } : {}}
                     whileTap={!checking && !isAdmin ? { scale: 0.98 } : {}}
-                    className="mt-6 w-full text-xs tracking-[0.3em] uppercase text-malamaya hover:text-maiba-red transition-colors py-3 border border-malamaya-border/30 rounded-sm hover:border-maiba-red/30 disabled:opacity-50"
+                    className="mt-6 w-full text-xs tracking-[0.3em] uppercase text-malamaya hover:text-maiba-red transition-colors py-3 border border-bone/40 rounded-sm hover:border-maiba-red/30 disabled:opacity-50"
                   >
                     {checking ? "Reading the flame..." : "Offer your answer"}
                   </motion.button>
@@ -214,7 +205,7 @@ export default function Lamp() {
             </motion.div>
           </motion.div>
         )}
-      </AnimatePresence>
+      </AnimatePresence>, document.body)}
     </>
   );
 }

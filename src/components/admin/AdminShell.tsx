@@ -80,7 +80,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
             <a
               key={item.href}
               href={item.href}
-              className={`flex items-center gap-3 px-3 py-2.5 rounded-sm text-sm transition-colors ${
+              className={`flex items-center gap-3 px-3 py-3 rounded-sm text-sm transition-colors ${
                 active
                   ? "bg-maiba-red/10 text-maiba-red"
                   : "text-malamaya hover:text-foreground hover:bg-white/[0.02]"
@@ -95,16 +95,16 @@ export default function AdminShell({ children }: { children: ReactNode }) {
 
       <div className="px-3 py-4 border-t border-malamaya-border/20 space-y-2">
         {username && (
-          <p className="px-3 text-[10px] tracking-widest uppercase text-malamaya-border truncate">
+          <p className="px-3 text-[10px] tracking-widest uppercase text-malamaya truncate">
             {username}
             {role === "moderator" && (
-              <span className="ml-1 text-malamaya-border/60">· mod</span>
+              <span className="ml-1 text-malamaya/60">· mod</span>
             )}
           </p>
         )}
         <button
           onClick={handleLogout}
-          className="flex items-center gap-3 px-3 py-2.5 text-sm text-malamaya hover:text-maiba-red transition-colors w-full"
+          className="flex items-center gap-3 px-3 py-3 text-sm text-malamaya hover:text-maiba-red transition-colors w-full"
         >
           <LogOut className="w-4 h-4" strokeWidth={1.5} />
           Log out
@@ -144,7 +144,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
 
       <div className="flex">
         {/* Desktop sidebar */}
-        <aside className="hidden md:flex w-56 border-r border-malamaya-border/30 flex-col flex-shrink-0 sticky top-0 h-screen">
+        <aside className="hidden md:flex w-56 border-r border-bone/20 flex-col flex-shrink-0 sticky top-0 h-screen">
           {sidebarContent}
         </aside>
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { Menu, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
@@ -27,9 +28,9 @@ export default function Navigation() {
         <Link href="/#home" onClick={close} aria-label="Maiba Studio home">
           <Image src="/logo-light.png" alt="" width={142} height={64} className="h-11 w-auto" preload />
         </Link>
-        <button ref={menu} className="min-h-11 min-w-11 md:hidden" aria-expanded={open}
+        <button ref={menu} className="flex min-h-11 min-w-11 items-center gap-2 md:hidden" aria-expanded={open}
           aria-controls="studio-nav" onClick={() => setOpen(!open)}>
-          {open ? "Close ×" : "Menu ☰"}
+          {open ? <>Close <X size={20} /></> : <>Menu <Menu size={20} /></>}
         </button>
         <div id="studio-nav" className={(open ? "flex" : "hidden") + " w-full flex-col items-start md:flex md:w-auto md:flex-row md:items-center md:gap-8"}>
           {links.map(({ href, label }) => (
