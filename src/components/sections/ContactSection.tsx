@@ -118,11 +118,11 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="relative py-32">
+    <section id="contact" className="relative py-12 md:py-16">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-px bg-gradient-to-r from-transparent via-malamaya-border to-transparent" />
 
       <div className="max-w-2xl mx-auto px-6">
-        <motion.div {...fadeUp} className="text-center mb-16">
+        <motion.div {...fadeUp} className="text-center mb-8">
           <h2 className="font-display text-4xl md:text-5xl mb-6">
             {content.title}
           </h2>
@@ -141,9 +141,9 @@ export default function ContactSection() {
             <div className="mb-6">
               <Flame className="w-10 h-10 text-maiba-red mx-auto" strokeWidth={1.5} />
             </div>
-            <p className="font-display text-2xl mb-3">Candle lit.</p>
+            <p role="status" className="font-display text-2xl mb-3">Your candle is lit.</p>
             <p className="text-malamaya">
-              Your trace has been left. We&apos;ll find you in the light.
+              Your message has reached Maiba Studio.
             </p>
           </motion.div>
         ) : (
@@ -153,10 +153,10 @@ export default function ContactSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
             onSubmit={handleSubmit}
-            className="space-y-8"
+            className="space-y-5"
           >
             <div>
-              <label htmlFor="contact-name" className="text-xs tracking-widest uppercase text-malamaya mb-3 block">
+              <label htmlFor="contact-name" className="text-xs tracking-widest uppercase text-malamaya mb-1 block">
                 Name
               </label>
               <input
@@ -166,12 +166,12 @@ export default function ContactSection() {
                 onChange={(e) => setName(e.target.value)}
                 required
                 disabled={sending}
-                className="w-full bg-transparent border-b border-malamaya-border px-0 py-3 text-foreground focus:border-maiba-red focus:outline-none transition-colors placeholder:text-malamaya/80 disabled:opacity-50"
+                className="w-full bg-transparent border-b border-bone/40 px-0 py-3 text-foreground focus:border-maiba-red focus:outline-none transition-colors placeholder:text-malamaya/80 disabled:opacity-50"
                 placeholder="Your name, alias, or sigil"
               />
             </div>
             <div>
-              <label htmlFor="contact-email" className="text-xs tracking-widest uppercase text-malamaya mb-3 block">
+              <label htmlFor="contact-email" className="text-xs tracking-widest uppercase text-malamaya mb-1 block">
                 Email
               </label>
               <input
@@ -181,22 +181,22 @@ export default function ContactSection() {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 disabled={sending}
-                className="w-full bg-transparent border-b border-malamaya-border px-0 py-3 text-foreground focus:border-maiba-red focus:outline-none transition-colors placeholder:text-malamaya/80 disabled:opacity-50"
+                className="w-full bg-transparent border-b border-bone/40 px-0 py-3 text-foreground focus:border-maiba-red focus:outline-none transition-colors placeholder:text-malamaya/80 disabled:opacity-50"
                 placeholder="Where to send the signal"
               />
             </div>
             <div>
-              <label htmlFor="contact-message" className="text-xs tracking-widest uppercase text-malamaya mb-3 block">
+              <label htmlFor="contact-message" className="text-xs tracking-widest uppercase text-malamaya mb-1 block">
                 Message
               </label>
               <textarea
                 id="contact-message"
-                rows={5}
+                rows={3}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 required
                 disabled={sending}
-                className="w-full bg-transparent border-b border-malamaya-border px-0 py-3 text-foreground focus:border-maiba-red focus:outline-none transition-colors resize-none placeholder:text-malamaya/80 disabled:opacity-50"
+                className="w-full bg-transparent border-b border-bone/40 px-0 py-3 text-foreground focus:border-maiba-red focus:outline-none transition-colors resize-y placeholder:text-malamaya/80 disabled:opacity-50"
                 placeholder="What are you building? What keeps you up at night?"
               />
             </div>
@@ -210,7 +210,7 @@ export default function ContactSection() {
               disabled={sending || !canSubmit}
               whileHover={sending || !canSubmit ? {} : { scale: 1.02 }}
               whileTap={sending || !canSubmit ? {} : { scale: 0.98 }}
-              className="group flex items-center gap-3 bg-maiba-red/10 border border-maiba-red/30 text-maiba-red px-8 py-4 rounded-sm hover:bg-maiba-red/20 transition-colors w-full justify-center disabled:opacity-50 disabled:cursor-not-allowed"
+              className="group flex items-center gap-3 bg-maiba-red/10 border border-maiba-red/30 text-maiba-red px-3 py-4 rounded-sm hover:bg-maiba-red/20 transition-colors w-full justify-center disabled:text-bone disabled:bg-transparent disabled:border-bone/40 disabled:cursor-not-allowed"
             >
               {sending ? (
                 <>
@@ -220,9 +220,7 @@ export default function ContactSection() {
               ) : (
                 <>
                   <svg width="16" height="24" viewBox="0 0 16 24" fill="none" className="group-hover:drop-shadow-[0_0_6px_#f23d3d]">
-                    <ellipse cx="8" cy="4" rx="3" ry="4" fill="#ff8c00" opacity="0.8">
-                      <animate attributeName="ry" values="4;3.5;4.5;4" dur="0.8s" repeatCount="indefinite" />
-                    </ellipse>
+                    <ellipse cx="8" cy="4" rx="3" ry="4" fill="#ff8c00" className="motion-safe:animate-pulse" />
                     <rect x="6" y="7" width="4" height="16" rx="1" fill="#e8e0d4" opacity="0.3" />
                   </svg>
                   <span className="text-sm tracking-widest uppercase">Light the Candle</span>

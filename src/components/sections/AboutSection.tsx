@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import MothSvg from "@/components/MothSvg";
@@ -98,7 +99,7 @@ export default function AboutSection() {
       </div>
 
       {/* Origin */}
-      <div id="origin" className="max-w-3xl mx-auto px-6 mb-32">
+      <div id="origin" className="max-w-3xl mx-auto px-6 mb-16">
         <motion.div {...fadeUp}>
           <p className="text-maiba-red text-xs tracking-[0.3em] uppercase mb-8">
             {content.originTitle}
@@ -111,7 +112,7 @@ export default function AboutSection() {
       </div>
 
       {/* The Eye */}
-      <div className="max-w-3xl mx-auto px-6 mb-32">
+      <div className="max-w-3xl mx-auto px-6 mb-16">
         <motion.div {...fadeUp}>
           <p className="text-maiba-red text-xs tracking-[0.3em] uppercase mb-8">
             {content.eyeTitle}
@@ -124,73 +125,44 @@ export default function AboutSection() {
       </div>
 
       {/* The Founder */}
-      <div id="who" className="max-w-3xl mx-auto px-6 mb-32 scroll-mt-28">
+      <div id="who" className="max-w-3xl mx-auto px-6 mb-16">
         <motion.div {...fadeUp}>
           <p className="text-maiba-red text-xs tracking-[0.3em] uppercase mb-10">
             {content.founderTitle}
           </p>
 
-          {/* Character card — photo, name, title */}
-          <motion.button
-            onClick={() => setShowAlterEgo(!showAlterEgo)}
-            className="w-full mb-10 group relative"
-            whileHover={{ scale: 1.01 }}
-            whileTap={{ scale: 0.99 }}
+          <button
+            type="button"
+            onClick={() => setShowAlterEgo((current) => !current)}
+            aria-pressed={showAlterEgo}
+            aria-label={content.alterEgoName + " alter ego"}
+            className="group mb-8 grid w-full items-center gap-6 border-y border-bone/40 py-6 text-left sm:grid-cols-[42%_1fr]"
           >
-            <div className="border border-malamaya-border rounded-sm relative overflow-hidden py-8 px-6">
-              <motion.div
-                className="absolute inset-0 bg-maiba-red/5"
-                animate={{ opacity: showAlterEgo ? 1 : 0 }}
-              />
-              <div className="relative z-10 flex flex-col items-center text-center gap-4">
-                <div className="relative">
-                  {(showAlterEgo ? content.alterEgoImage : content.founderImage) && (
-                    <motion.img
-                      key={showAlterEgo ? "alter-img" : "founder-img"}
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{ duration: 0.4 }}
-                      src={showAlterEgo ? content.alterEgoImage : content.founderImage}
-                      alt={
-                        showAlterEgo
-                          ? `${content.alterEgoName} — ${content.alterEgoRole}`
-                          : `${content.founderName} — ${content.founderRole}`
-                      }
-                      className="w-28 h-28 md:w-36 md:h-36 rounded-full object-cover border-2 border-malamaya-border/40"
-                    />
+            <span className="relative block aspect-[3/2] w-full overflow-hidden sm:aspect-square">
+              {[content.founderImage, content.alterEgoImage].map((src, index) => (
+                <span key={index} className={"absolute inset-0 motion-safe:transition-opacity motion-safe:duration-500 " +
+                  (index === Number(showAlterEgo) ? "opacity-100" : "opacity-0")}
+                  style={{ background: index ? "center / contain no-repeat url(/images/moth.webp)" : "center / cover url(/images/eye.webp)" }}>
+                  {src && src !== "/images/founder-placeholder.png" && src !== "/images/alter-ego-placeholder.png" && (
+                    <Image key={src} src={src} alt="" fill unoptimized
+                      onLoad={(event) => { event.currentTarget.style.opacity = "1"; }}
+                      className="object-cover opacity-0 motion-safe:transition-opacity" />
                   )}
-                  <motion.div
-                    className="absolute -inset-2 rounded-full border border-maiba-red/20"
-                    animate={{ opacity: showAlterEgo ? 0.6 : 0, scale: showAlterEgo ? 1 : 0.95 }}
-                    transition={{ duration: 0.4 }}
-                  />
-                </div>
-                <div>
-                  <motion.h3
-                    key={showAlterEgo ? "alter-name" : "founder-name"}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.3 }}
-                    className="font-display text-2xl md:text-3xl"
-                  >
-                    {showAlterEgo ? content.alterEgoName : content.founderName}
-                  </motion.h3>
-                  <motion.p
-                    key={showAlterEgo ? "alter-role" : "founder-role"}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 0.3, delay: 0.1 }}
-                    className="text-malamaya text-xs tracking-widest uppercase mt-2"
-                  >
-                    {showAlterEgo ? content.alterEgoRole : content.founderRole}
-                  </motion.p>
-                </div>
-                <span className="text-malamaya-border text-[10px] tracking-widest uppercase mt-1 group-hover:text-maiba-red transition-colors">
-                  Click to {showAlterEgo ? "return" : "transform"}
                 </span>
-              </div>
-            </div>
-          </motion.button>
+              ))}
+            </span>
+            <span aria-live="polite">
+              <span className="block font-display text-4xl md:text-5xl">
+                {showAlterEgo ? content.alterEgoName : content.founderName}
+              </span>
+              <span className="mt-2 block text-sm tracking-widest uppercase text-bone">
+                {showAlterEgo ? content.alterEgoRole : content.founderRole}
+              </span>
+              <span className="mt-5 inline-block underline decoration-maiba-red underline-offset-8 group-hover:text-maiba-red">
+                {showAlterEgo ? "Return to " + content.founderName : "Reveal " + content.alterEgoName} ↔
+              </span>
+            </span>
+          </button>
 
           {/* Bio text */}
           {content.founderParagraphs.trim() ? (

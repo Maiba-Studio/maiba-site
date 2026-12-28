@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import MothModeToggle from "./MothModeToggle";
 
 const links = [
@@ -14,22 +14,26 @@ const links = [
 
 export default function Navigation() {
   const [open, setOpen] = useState(false);
+  const menu = useRef<HTMLButtonElement>(null);
   const close = () => setOpen(false);
   return (
-    <nav className="fixed inset-x-0 top-0 z-[100] bg-midnight/95" onKeyDown={(event) => {
-      if (event.key === "Escape") close();
+    <nav className="fixed inset-x-0 top-0 z-[100] max-h-dvh overflow-y-auto bg-midnight" onKeyDown={(event) => {
+      if (event.key === "Escape" && open) {
+        close();
+        menu.current?.focus();
+      }
     }}>
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between px-6 py-4">
         <Link href="/#home" onClick={close} aria-label="Maiba Studio home">
           <Image src="/logo-light.png" alt="" width={142} height={64} className="h-11 w-auto" preload />
         </Link>
-        <button className="min-h-11 min-w-11 md:hidden" aria-expanded={open}
+        <button ref={menu} className="min-h-11 min-w-11 md:hidden" aria-expanded={open}
           aria-controls="studio-nav" onClick={() => setOpen(!open)}>
           {open ? "Close ×" : "Menu ☰"}
         </button>
         <div id="studio-nav" className={(open ? "flex" : "hidden") + " w-full flex-col items-start md:flex md:w-auto md:flex-row md:items-center md:gap-8"}>
           {links.map(({ href, label }) => (
-            <Link key={href} href={href} onClick={close} className="flex min-h-11 items-center hover:text-maiba-red">
+            <Link key={href} href={href} onClick={close} className="flex min-h-11 items-center hover:text-maiba-red focus-visible:text-maiba-red">
               {label}
             </Link>
           ))}
