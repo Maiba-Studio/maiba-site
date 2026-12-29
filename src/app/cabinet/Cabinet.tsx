@@ -109,16 +109,16 @@ function RoomArt({id,lit,reflected}:{id:string;lit:boolean;reflected:boolean}){
   return <div className={"object-study "+(lit && id==="chapel"?"burning":"")} data-object={id} aria-hidden="true">
     {id==="mirror" && <svg className="reflection" data-visible={reflected} viewBox="0 0 640 640">
       <defs>
-        <clipPath id="glass"><ellipse cx="320" cy="282" rx="91" ry="122"/></clipPath>
+        <clipPath id="glass"><ellipse cx="320" cy="317" rx="108" ry="154"/></clipPath>
         <radialGradient id="mist"><stop stopColor="#99796d"/><stop offset="1" stopColor="#241b27"/></radialGradient>
       </defs>
       <g clipPath="url(#glass)">
-        <path fill="url(#mist)" d="M220 150H420V410H220Z"/>
-        <path fill="#0d0b11" d="M207 422Q215 363 268 326L257 311Q266 219 314 208Q362 210 379 310L367 323Q425 357 430 426Z"/>
+        <path fill="url(#mist)" d="M200 150H440V480H200Z"/>
+        <g transform="translate(0 34)"><path fill="#0d0b11" d="M199 450Q215 363 268 326L257 311Q266 219 314 208Q362 210 379 310L367 323Q425 357 441 450Z"/>
         <path fill="#030305" d="M278 285Q288 247 315 232Q351 256 355 288L329 342Q291 322 278 285"/>
         <path fill="#98847b" d="M260 309Q271 210 318 208Q278 221 260 309M279 282L314 230L343 258L315 236ZM235 372L276 325L264 349L269 337ZM366 343L396 389L370 359Z"/>
         <path stroke="#ffedd4" opacity=".35" strokeWidth="3" d="M232 267l82-98m-70 104 34-41m62 132 69-82"/>
-        <path fill="#f03a24" d="M318 269l4 14 10 3-10 2-4 15-3-15-11-2 11-3Z"/>
+        <path fill="#f03a24" d="M318 269l4 14 10 3-10 2-4 15-3-15-11-2 11-3Z"/></g>
       </g>
     </svg>}
   </div>;

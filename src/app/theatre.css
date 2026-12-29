@@ -106,11 +106,12 @@ button.object-study {width:100%;max-width:100%;cursor:pointer}
 .aura[data-object=dreams] {--light:#ff0037}
 .aura span {
   position:absolute;inset:3%;pointer-events:none;opacity:0;
-  filter:blur(12px);mix-blend-mode:screen;transition:opacity .35s;
+  filter:blur(9px) brightness(1.9);mix-blend-mode:screen;transition:opacity .35s;
 }
 .aura span::before {
-  content:"";position:absolute;inset:0;background:var(--light);
-  mask:url('/images/cabinet.webp') var(--x) var(--y) / 300% 200% luminance;
+  content:"";position:absolute;inset:0;
+  background:var(--light) url('/images/cabinet.webp') var(--x) var(--y) / 300% 200% no-repeat;
+  background-blend-mode:multiply;
 }
 @media(hover:hover) {
   .aura:hover span {opacity:.45}
