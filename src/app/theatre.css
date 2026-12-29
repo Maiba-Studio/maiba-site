@@ -78,3 +78,45 @@
 @media(prefers-reduced-motion:reduce){
   .theatre *{animation:none!important;transition:none!important}
 }
+
+/* Room illustrations share a 640-unit square with the Cabinet plates. */
+button.object-study {width:100%;max-width:100%;cursor:pointer}
+@media(max-width:760px){button.object-study{width:min(75vw,320px)}}
+.reflection {position:absolute;inset:3%;width:94%;opacity:0;transition:opacity .55s}
+.reflection[data-visible=true]{opacity:1}
+.object-study.silk-frame {overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none}
+.silk-frame:active {cursor:grabbing}
+.object-study.silk-frame::before {content:none}
+.silk-frame span {
+  position:absolute;inset:0;pointer-events:none;transform-origin:50% 0;
+  background:url('/images/cabinet.webp') 100% 0 / 300% 200% no-repeat;
+  mix-blend-mode:screen;
+}
+.silk-frame span::before {
+  content:"";position:absolute;top:0;left:49.45%;width:1.35%;height:13%;
+  background:#c72d15;
+}
+.object-study[data-object=ash]::after {
+  content:"";position:absolute;inset:3%;mix-blend-mode:screen;
+  background:radial-gradient(circle at 52.5% 45.5%,#fff5bc 0%,#ff9a2bda 4%,#ff38009c 10%,transparent 25%);
+  opacity:0;transition:opacity .6s;
+}
+.room:has([data-ember=true]) [data-object=ash]::after {opacity:1}
+.aura {--light:#ffbe75;overflow:hidden;isolation:isolate}
+.aura[data-object=dreams] {--light:#ff0037}
+.aura span {
+  position:absolute;inset:3%;pointer-events:none;opacity:0;
+  filter:blur(12px);mix-blend-mode:screen;transition:opacity .35s;
+}
+.aura span::before {
+  content:"";position:absolute;inset:0;background:var(--light);
+  mask:url('/images/cabinet.webp') var(--x) var(--y) / 300% 200% luminance;
+}
+@media(hover:hover) {
+  .aura:hover span {opacity:.45}
+  .aura:hover::before {animation:plate-pulse 2.4s ease-in-out infinite}
+  .aura:hover span {animation:light-pulse 2.4s ease-in-out infinite}
+}
+.aura:focus-visible span {opacity:.5}
+@keyframes light-pulse {50%{opacity:.72;transform:scale(1.025)}}
+@keyframes plate-pulse {50%{transform:scale(1.025);filter:brightness(1.16)}}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { rooms } from "@/lib/rooms";
@@ -32,7 +32,7 @@ function Fragment({id}:{id:string}){
   if(id==="ash") return <div className="mt-6">
     {released ? <p role="status" className="font-accent italic">Let the ash settle.</p> :
     <label>What can you leave behind?
-      <input value={line} onChange={e=>setLine(e.target.value)} autoComplete="off" maxLength={120}
+      <input data-ember={!!line.trim()} value={line} onChange={e=>setLine(e.target.value)} autoComplete="off" maxLength={120}
         className="block w-full border-b border-bone/40 py-3" placeholder="A word, a habit, a doubt…" />
       <small className="text-malamaya">This line is never saved or sent.</small>
     </label>}
@@ -44,6 +44,84 @@ function Fragment({id}:{id:string}){
     <button className="thread-link" onClick={()=>setPage((page+1)%3)}>Studio exercise / {page+1} of 3 ↻</button>
   </div>;
   return null;
+}
+
+function Cocoon(){
+  const thread=useRef<HTMLSpanElement>(null);
+  const grip=useRef<{pointer:number;x:number;angle:number;start:number}|null>(null);
+
+  function settle(angle:number){
+    const silk=thread.current;
+    if(!silk) return;
+    silk.style.transform="";
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    silk.animate([1,-.5,.24,-.1,.035,0].map(factor=>({
+      transform:"rotate("+angle*factor+"deg)", easing:"ease-in-out"
+    })),{duration:2100});
+  }
+  function release(pointer:number){
+    const drag=grip.current;
+    if(!drag || pointer!==drag.pointer) return;
+    grip.current=null;
+    settle(Math.abs(drag.angle)<1 ? 12 : drag.angle);
+  }
+  return <button className="object-study silk-frame" data-object="cocoon"
+    aria-label="Swing the cocoon" title="Tap or drag the cocoon"
+    onPointerDown={e=>{
+      if(e.button!==0 || grip.current || !thread.current) return;
+      const silk=thread.current;
+      const start=Math.asin(new DOMMatrix(getComputedStyle(silk).transform==="none" ? undefined : getComputedStyle(silk).transform).b)*180/Math.PI;
+      silk.getAnimations().forEach(a=>a.cancel());
+      silk.style.transform="rotate("+start+"deg)";
+      e.currentTarget.setPointerCapture(e.pointerId);
+      grip.current={pointer:e.pointerId,x:e.clientX,angle:start,start};
+    }}
+    onPointerMove={e=>{
+      const drag=grip.current;
+      if(!drag || drag.pointer!==e.pointerId || !thread.current) return;
+      const delta=(drag.x-e.clientX)*100/e.currentTarget.clientWidth;
+      drag.angle=Math.max(-27,Math.min(27,drag.start+delta));
+      thread.current.style.transform="rotate("+drag.angle+"deg)";
+    }}
+    onLostPointerCapture={e=>release(e.pointerId)}
+    onPointerUp={e=>release(e.pointerId)}
+    onPointerCancel={e=>release(e.pointerId)}
+    onClick={e=>{if(e.detail===0) settle(14)}}>
+    <span ref={thread} aria-hidden="true"/>
+  </button>;
+}
+
+function RoomArt({id,lit,reflected}:{id:string;lit:boolean;reflected:boolean}){
+  if(id==="cocoon") return <Cocoon/>;
+  if(id==="specimen" || id==="dreams") return (
+    <button className="object-study aura" data-object={id}
+      aria-label={id==="dreams"?"Illuminate the moon":"Illuminate the moth"}
+      onClick={e=>{
+        const art=e.currentTarget;
+        art.querySelector("span")?.getAnimations().filter(a=>!(a instanceof CSSAnimation)).forEach(a=>a.cancel());
+        const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+        art.animate([{filter:"brightness(1)"},{filter:"brightness(1.3)",transform:still?"none":"scale(1.018)"},{filter:"brightness(1)"}],850);
+        art.querySelector("span")?.animate([{}, {opacity:.85,offset:.25}, {}],1200);
+      }}>
+      <span aria-hidden="true"/>
+    </button>
+  );
+  return <div className={"object-study "+(lit && id==="chapel"?"burning":"")} data-object={id} aria-hidden="true">
+    {id==="mirror" && <svg className="reflection" data-visible={reflected} viewBox="0 0 640 640">
+      <defs>
+        <clipPath id="glass"><ellipse cx="320" cy="282" rx="91" ry="122"/></clipPath>
+        <radialGradient id="mist"><stop stopColor="#99796d"/><stop offset="1" stopColor="#241b27"/></radialGradient>
+      </defs>
+      <g clipPath="url(#glass)">
+        <path fill="url(#mist)" d="M220 150H420V410H220Z"/>
+        <path fill="#0d0b11" d="M207 422Q215 363 268 326L257 311Q266 219 314 208Q362 210 379 310L367 323Q425 357 430 426Z"/>
+        <path fill="#030305" d="M278 285Q288 247 315 232Q351 256 355 288L329 342Q291 322 278 285"/>
+        <path fill="#98847b" d="M260 309Q271 210 318 208Q278 221 260 309M279 282L314 230L343 258L315 236ZM235 372L276 325L264 349L269 337ZM366 343L396 389L370 359Z"/>
+        <path stroke="#ffedd4" opacity=".35" strokeWidth="3" d="M232 267l82-98m-70 104 34-41m62 132 69-82"/>
+        <path fill="#f03a24" d="M318 269l4 14 10 3-10 2-4 15-3-15-11-2 11-3Z"/>
+      </g>
+    </svg>}
+  </div>;
 }
 
 function Shelf({items}:{items:Item[]}) {
@@ -88,7 +166,7 @@ export default function Cabinet({items}:{items:Item[]}) {
     return <article className="room mx-auto max-w-5xl px-6 pt-28 pb-20" key={room.id}>
       <a href="#index" className="inscription">← Cabinet / {found.length} of six</a>
       <div className="grid items-center gap-10 pt-10 md:grid-cols-2">
-        <div className={"object-study "+(lit && id==="chapel"?"burning":"")} data-object={id} aria-hidden="true"/>
+        <RoomArt id={id} lit={lit} reflected={question%2===1}/>
         <div>
           <h1 tabIndex={-1} id="room-title" className="font-display text-5xl tracking-tight md:text-6xl">{room.title}</h1>
           <p aria-live="polite" className="my-6 font-accent text-2xl italic text-bone">{id==="mirror"?questions[question]:room.line}</p>
