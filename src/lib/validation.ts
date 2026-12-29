@@ -222,6 +222,7 @@ export function parseSiteContent(value: unknown): SiteContent | null {
       socialTitle: stringValue(content.contact.socialTitle),
       socialLinks: parseSocialLinks(content.contact.socialLinks),
     },
+    oracle: Array.isArray(content.oracle) ? stringArray(content.oracle) : undefined,
     ritual: {
       title: stringValue(content.ritual.title),
       lines: stringArray(content.ritual.lines),

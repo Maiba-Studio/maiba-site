@@ -2,6 +2,7 @@
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import MothSvg from "./MothSvg";
+import { useWorld } from "./Theatre";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
@@ -23,7 +24,7 @@ export default function MemberProfile({
   member: StudioMember;
   selectedWork?: WorkEntry[];
 }) {
-  const [showAlterEgo, setShowAlterEgo] = useState(false);
+  const { seeker: showAlterEgo, cross } = useWorld();
   const [index, setWorkIndex] = useState(0);
   const workIndex = index < selectedWork.length ? index : 0;
   const [direction, setDirection] = useState(1);
@@ -160,7 +161,7 @@ export default function MemberProfile({
           {canToggle ? (
             <button
               type="button"
-              onClick={() => setShowAlterEgo((v) => !v)}
+              onClick={cross}
               className="group mx-auto w-fit text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-maiba-red/50 rounded-full"
               aria-pressed={active}
               aria-label={active ? "Show primary profile" : "Show alter ego profile"}

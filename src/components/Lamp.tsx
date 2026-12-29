@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { interpret, oracle } from "@/lib/rooms";
 import { createPortal } from "react-dom";
 import { useState, useRef, useEffect, FormEvent } from "react";
 import { useRouter } from "next/navigation";
@@ -26,6 +28,7 @@ export default function Lamp() {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
+  const [destination,setDestination] = useState("");
   const [response, setResponse] = useState<string | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
   const [checking, setChecking] = useState(false);
@@ -42,6 +45,7 @@ export default function Lamp() {
     if (!input.trim() || checking) return;
 
     setChecking(true);
+    setDestination("");
 
     try {
       const res = await fetch("/api/auth/lamp", {
@@ -66,7 +70,10 @@ export default function Lamp() {
       } else {
         setIsAdmin(false);
         const idx = Math.floor(Math.random() * LAMP_QUOTES.length);
-        setResponse(LAMP_QUOTES[idx]);
+        const content = await fetch("/api/site-content").then(r=>r.json()).catch(()=>null);
+        const answer = interpret(input, content?.oracle ?? oracle);
+        setResponse(answer?.reply || LAMP_QUOTES[idx]);
+        setDestination(answer?.room?.id || "");
         setInput("");
       }
     } catch {
@@ -79,6 +86,7 @@ export default function Lamp() {
 
   const handleClose = () => {
     setOpen(false);
+    setDestination("");
     setResponse(null);
     setIsAdmin(false);
     setInput("");
@@ -198,6 +206,13 @@ export default function Lamp() {
                           {renderQuote(response)}
                         </p>
                       )}
+                      {destination && !isAdmin && <Link className="thread-link" href={"/cabinet#"+destination} onClick={e=>{
+                        handleClose();
+                        if(location.pathname==="/cabinet"){
+                          e.preventDefault();
+                          location.hash=destination;
+                        }
+                      }}>Follow the flame ↗</Link>}
                     </motion.div>
                   )}
                 </AnimatePresence>

@@ -31,6 +31,7 @@ export default async function ProjectsPage() {
               {page.subtitle}
             </p>
           )}
+        <Link href="/cabinet" className="thread-link">Explore the illustrated cabinet ↗</Link>
         </header>
 
         {projects.length === 0 ? (

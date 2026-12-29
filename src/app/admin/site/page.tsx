@@ -1,5 +1,6 @@
 "use client";
 
+import { oracle } from "@/lib/rooms";
 import Image from "next/image";
 import { useEffect, useState, FormEvent } from "react";
 import AdminShell from "@/components/admin/AdminShell";
@@ -363,6 +364,10 @@ export default function SiteContentPage() {
         {/* ── Ritual ── */}
         {activeTab === "ritual" && (
           <>
+            <Field label="Lamp oracle · public responses" hint="One per line: word | reply | room. Rooms: chapel, mirror, cocoon, ash, specimen, dreams. Never enter passwords here.">
+              <textarea className="admin-input font-mono text-sm" rows={9} value={(content.oracle ?? oracle).join("\n")}
+                onChange={e=>setContent({...content,oracle:e.target.value.split("\n")})}/>
+            </Field>
             <Field label="Manifesto Title">
               <input type="text" value={content.ritual.title} onChange={(e) => setContent({ ...content, ritual: { ...content.ritual, title: e.target.value } })} className="admin-input" />
             </Field>

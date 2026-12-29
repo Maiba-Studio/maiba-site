@@ -68,6 +68,7 @@ export interface StudioMember {
 }
 
 export interface SiteContent {
+  oracle?: string[];
   hero: {
     title: string;
     tagline: string;

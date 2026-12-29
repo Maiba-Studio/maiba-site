@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { ReactNode } from "react";
+import { Theatre } from "./Theatre";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import GrainOverlay from "@/components/GrainOverlay";
@@ -16,12 +17,12 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
   }
 
   return (
-    <>
+    <Theatre>
       <GrainOverlay />
       <CursorTrail />
       <Navigation />
       <main className="flex-1">{children}</main>
       <Footer />
-    </>
+    </Theatre>
   );
 }

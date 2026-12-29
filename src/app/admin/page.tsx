@@ -38,8 +38,8 @@ export default function AdminDashboard() {
   return (
     <AdminShell>
       <div className="mb-8">
-        <div className="imprint"><MothSvg /> Maiba Studio / Administration</div>
-        <h1 className="font-display text-3xl text-foreground">Dashboard</h1>
+        <div className="imprint"><MothSvg /> Maiba Studio / Dashboard</div>
+        <h1 className="font-display text-3xl text-foreground">The Study</h1>
         <p className="text-malamaya text-sm mt-2">
           Welcome back, keeper.
         </p>

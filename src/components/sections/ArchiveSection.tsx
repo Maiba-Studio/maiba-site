@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import ArchiveViews from "../ArchiveViews";
+import { useWorld } from "../Theatre";
 import Link from "next/link";
 
 interface Entry {
@@ -33,6 +35,7 @@ const defaultArchive: ArchiveContent = {
 };
 
 export default function ArchiveSection() {
+  const {seeker}=useWorld();
   const [entries, setEntries] = useState<Entry[]>([]);
   const [content, setContent] = useState<ArchiveContent>(defaultArchive);
   const [activeTag, setActiveTag] = useState("all");
@@ -70,7 +73,7 @@ export default function ArchiveSection() {
 
   return (
     <section id="archive" className="mx-auto max-w-7xl px-6 py-12">
-      <h2 className="mb-6 font-display text-5xl tracking-tight md:text-6xl">{content.title}</h2>
+      <h2 className="mb-6 font-display text-5xl tracking-tight md:text-6xl">{seeker ? "Fragments of Light" : content.title}</h2>
       {tags.length > 1 && (
         <div className="mb-6 flex flex-wrap gap-5">
           {["all", ...tags].map((tag) => (
@@ -82,6 +85,7 @@ export default function ArchiveSection() {
         </div>
       )}
       {entries.length === 0 && <p role="status">{loaded ? content.emptyText : "Loading field notes…"}</p>}
+      <ArchiveViews notes={visible}>
       <ol className="divide-y divide-bone/50 border-y border-bone/50">
         {visible.map((entry) => (
           <li key={entry.id}>
@@ -96,6 +100,7 @@ export default function ArchiveSection() {
           </li>
         ))}
       </ol>
+      </ArchiveViews>
     </section>
   );
 }

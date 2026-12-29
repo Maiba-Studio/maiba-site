@@ -1,0 +1,69 @@
+.theatre {
+  --accent: #fa574b;
+  --ink: #100e0d;
+  background: var(--ink);
+  min-height:100vh;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+}
+.theatre[data-hour=dawn]{--ink:#191411}
+.theatre[data-hour=dusk]{--ink:#140e0e}
+.theatre[data-hour=midnight]{--ink:#0c0b13}
+.theatre[data-world=seeker]{
+  --ink:#0e1020; --accent:#ffba72;
+  background:radial-gradient(ellipse at 68% 20rem,#222546,transparent 43rem),var(--ink);
+}
+.theatre nav {background:var(--ink)}
+.theatre[data-world=seeker] :is(.text-maiba-red,.thread-link,nav button[aria-pressed=true]){color:var(--accent)}
+.theatre[data-world=seeker] .bg-maiba-red {background:var(--accent)}
+.theatre[data-world=seeker] .ritual-surface {background:radial-gradient(ellipse at top,#252748,#0b0b13)}
+.theatre[data-world=seeker] #home h1 {font-style:italic;font-size:clamp(2rem,8.2vw,7rem)}
+.theatre[data-world=seeker] #home h1::before {content:"The Seeker / ";display:block;margin-bottom:1.5rem;font:12px monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.thread {position:fixed;inset:0 0 auto;height:2px;z-index:120;background:linear-gradient(to right,transparent,var(--accent),#ffc375);transform-origin:left}
+.inscription {font:12px/1.6 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.13em;color:#eddfce}
+.thread-link {display:inline-block;border-bottom:1px solid var(--accent);padding:.6rem 0;margin-top:1rem}
+.thread-link:hover,.inscription:hover {color:var(--accent)}
+.arrival {background:#090806;color:#f6ebd9;position:fixed;inset:0;max-width:none;max-height:none;width:100%;height:100%;margin:0}
+.arrival::backdrop {background:#090806}
+.arrival button {width:100%;height:100%;padding:2rem;outline:none}
+.arrival img {filter:drop-shadow(0 0 22px #ff6329)}
+.wick {display:block;margin:0 auto 2rem;width:15px;height:34px;border-radius:90% 10% 60% 40%;transform:rotate(10deg);background:linear-gradient(#ff7014,#fff5af);box-shadow:0 0 23px 6px #ff872388,0 0 110px 42px #f44a185c}
+.blink {pointer-events:none;position:fixed;inset:0;z-index:180;background:#080706;opacity:0}
+.shelves {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.shelves a,.object-study {display:flex;justify-content:center;align-items:end;aspect-ratio:1;background-image:url('/images/cabinet.webp');background-size:300% 200%;background-position:var(--x,0%) var(--y,0%);transition:filter .4s}
+[data-object=mirror],[data-object=specimen]{--x:50%}
+[data-object=cocoon],[data-object=dreams]{--x:100%}
+[data-object=ash],[data-object=specimen],[data-object=dreams]{--y:100%}
+.shelves a span {font:clamp(10px,1.1vw,13px)/1.5 monospace;text-transform:uppercase;letter-spacing:.15em;margin-bottom:4%;text-shadow:0 1px 5px #000}
+.shelves a:is(:hover,:focus-visible){filter:brightness(1.38);z-index:1;color:#ffbf84}
+.shelf-list a {display:block;padding:1rem 0;border-top:1px solid #ede8dc55;font:1.6rem var(--font-recoleta),serif}
+.shelf-list a:hover {color:var(--accent)}
+.object-study[data-object=chapel]:not(.burning){filter:grayscale(1) brightness(.35)}
+.burning {box-shadow:0 0 85px #e9771924}
+@media(max-width:760px){
+  .shelves{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .theatre[data-world=seeker] #home h1 {font-size:14vw}
+  .object-study{width:min(75vw,320px);margin:auto}
+}
+@keyframes strike {0%{opacity:0;transform:translateY(1rem) scale(.6)}35%{opacity:1}100%{transform:rotate(12deg)}}
+@keyframes revealInk {from{opacity:0;transform:translateY(.8rem)}to{opacity:1;transform:none}}
+@keyframes lid {0%{clip-path:inset(0 0 50%);opacity:0}35%{clip-path:inset(0);opacity:.93}100%{clip-path:inset(100% 0 0);opacity:0}}
+@keyframes awaken {from{clip-path:ellipse(71% 2%)}to{clip-path:ellipse(80% 80%)}}
+@media(prefers-reduced-motion:no-preference){
+  .arrival[open] .wick {animation:strike .7s ease-out both}
+  .arrival[open] img,.arrival[open] span:first-of-type {animation:revealInk 1s .25s both}
+  .blink{animation:lid .48s ease-out both}
+  .room,.theatre #home figure img{animation:revealInk .65s ease-out both}
+  .burning {animation:flicker 4s infinite}
+  @supports(animation-timeline:view()){
+    .awakening {animation:awaken linear both;animation-timeline:view();animation-range:entry 0% cover 42%}
+    .deviate {display:inline-block;animation:revealInk linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+  }
+}
+.deviate {position:relative;left:4%;font-style:italic}
+@media(prefers-reduced-motion:reduce){
+  .theatre *{animation:none!important;transition:none!important}
+}
+
+.object-study[data-object=chapel]:not(.burning) {mask-image:radial-gradient(ellipse 17% 30% at 52% 14%,transparent 40%,black 95%)}

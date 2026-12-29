@@ -100,6 +100,7 @@ export default function RitualPage() {
         >
           {content.closingAttribution}
         </motion.p>
+        <div><Link className="thread-link" href="/cabinet#chapel">Light a candle in the chapel ↗</Link></div>
         <Link href="/el" className="mt-12 inline-block border-b border-maiba-red py-2">EL Bonuan · Imagineer ↗</Link>
       </div>
     </div>

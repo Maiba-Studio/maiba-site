@@ -1,3 +1,4 @@
+import "./theatre.css";
 import type { Metadata } from "next";
 import { Inter, Playfair_Display, DM_Serif_Display } from "next/font/google";
 import Script from "next/script";

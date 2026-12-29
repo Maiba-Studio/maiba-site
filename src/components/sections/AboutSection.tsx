@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useWorld } from "../Theatre";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
@@ -56,7 +57,7 @@ const defaults: AboutContent = {
 };
 
 export default function AboutSection() {
-  const [showAlterEgo, setShowAlterEgo] = useState(false);
+  const { seeker: showAlterEgo, cross } = useWorld();
   const [content, setContent] = useState<AboutContent>(defaults);
 
   useEffect(() => {
@@ -89,11 +90,11 @@ export default function AboutSection() {
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-px bg-gradient-to-r from-transparent via-malamaya-border to-transparent" />
 
       <div className="mb-16 grid bg-[#f3dfc6] text-[#130f0c] md:grid-cols-[58%_42%]">
-        <div className="min-h-48 bg-[url('/images/eye.webp')] bg-cover bg-center" />
+        <div className="awakening min-h-48 bg-[url('/images/eye.webp')] bg-cover bg-center" />
         <div className="p-8 md:p-[4vw]">
           <p className="mb-4 font-mono text-sm uppercase tracking-widest text-[#952511]">The Studio</p>
           <h2 className="font-display text-5xl leading-[0.98] tracking-tight md:text-[min(5.5vw,6rem)]">
-            To change.<br />To differ.<br />To deviate.
+            To change.<br />To differ.<br /><span className="deviate">To deviate.</span>
           </h2>
           <a className="mt-6 inline-block underline underline-offset-4" href="#origin">Our story ↓</a>
         </div>
@@ -129,12 +130,12 @@ export default function AboutSection() {
       <div id="who" className="max-w-3xl mx-auto px-6 mb-16">
         <motion.div {...fadeUp}>
           <p className="text-maiba-red text-xs tracking-[0.3em] uppercase mb-10">
-            {content.founderTitle}
+            {showAlterEgo ? "The Seeker" : content.founderTitle}
           </p>
 
           <button
             type="button"
-            onClick={() => setShowAlterEgo((current) => !current)}
+            onClick={cross}
             aria-pressed={showAlterEgo}
             aria-label={content.alterEgoName + " alter ego"}
             className="group mb-8 grid w-full items-center gap-6 border-y border-bone/40 py-9 text-center sm:text-left sm:grid-cols-[42%_1fr]"
@@ -188,7 +189,7 @@ export default function AboutSection() {
               </p>
             </div>
           )}
-          <Link href="/el" className="mt-6 inline-block border-b border-maiba-red py-2">Meet {content.founderName} ↗</Link>
+          <Link href="/el" className="mt-6 inline-block border-b border-maiba-red py-2">Meet {showAlterEgo ? content.alterEgoName : content.founderName} ↗</Link>
         </motion.div>
       </div>
 
