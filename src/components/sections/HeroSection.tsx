@@ -53,7 +53,7 @@ export default function HeroSection({ hasWork }: { hasWork: boolean }) {
         const rect=event.currentTarget.getBoundingClientRect();
         offset.set(((event.clientX-rect.left)/rect.width-.5)*4);
       }} className="relative mix-blend-screen mt-6 -mx-3 md:mx-0 md:mt-0 md:-ml-[8%]">
-        <Image key={String(seeker)} src={seeker ? "/images/seeker.webp" : "/images/moth.webp"} alt={seeker ? "Gamotwox holding a lantern for the moth" : "An engraved tropical swallowtail moth against a vermilion sun"} width={1536} height={1024}
+        <Image key={String(seeker)} src={seeker ? "/images/seeker.webp" : "/images/moth.webp"} alt={seeker ? "Gamotwox holding a lantern beneath an indigo halo" : "An engraved tropical swallowtail moth against a vermilion sun"} width={1536} height={1024}
           preload sizes="(min-width: 1280px) 760px, (min-width: 768px) 60vw, 100vw" className="w-full motion-safe:transition-transform motion-safe:duration-700 motion-safe:hover:scale-[1.025]" />
         <figcaption className="mt-2 ml-3 font-mono text-xs uppercase tracking-widest md:absolute md:bottom-0 md:ml-4">
           {seeker ? "Fig. 02 / Gamotwox" : "Fig. 01 / Lyssa zampa"}

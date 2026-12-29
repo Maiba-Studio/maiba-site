@@ -31,7 +31,22 @@
 .wick {display:block;margin:0 auto 2rem;width:15px;height:34px;border-radius:90% 10% 60% 40%;transform:rotate(10deg);background:linear-gradient(#ff7014,#fff5af);box-shadow:0 0 23px 6px #ff872388,0 0 110px 42px #f44a185c}
 .blink {pointer-events:none;position:fixed;inset:0;z-index:180;background:#080706;opacity:0}
 .shelves {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.shelves a,.object-study {display:flex;justify-content:center;align-items:end;aspect-ratio:1;background-image:url('/images/cabinet.webp');background-size:300% 200%;background-position:var(--x,0%) var(--y,0%);transition:filter .4s}
+.shelves a,.object-study {
+  display:flex;justify-content:center;align-items:end;aspect-ratio:1;position:relative;
+  background:#08080b;border:1px solid #ede8dc29;transition:filter .4s;
+}
+.shelves a::before,.object-study::before,
+.shelves .burning::after,.object-study.burning::after {
+  content:"";position:absolute;pointer-events:none;inset:4% 10% 16%;
+  background:url('/images/cabinet.webp') var(--x,0%) var(--y,0%) / 300% 200% no-repeat;
+  mix-blend-mode:screen;
+}
+.object-study::before,.object-study.burning::after {inset:3%}
+.shelves .burning::after,.object-study.burning::after {
+  background:url('/images/chapel-flame.svg') center / contain no-repeat,
+    radial-gradient(circle at 51% 20%,#ff531638,transparent 26%);
+}
+.shelves a span {position:relative}
 [data-object=mirror],[data-object=specimen]{--x:50%}
 [data-object=cocoon],[data-object=dreams]{--x:100%}
 [data-object=ash],[data-object=specimen],[data-object=dreams]{--y:100%}
@@ -39,8 +54,6 @@
 .shelves a:is(:hover,:focus-visible){filter:brightness(1.38);z-index:1;color:#ffbf84}
 .shelf-list a {display:block;padding:1rem 0;border-top:1px solid #ede8dc55;font:1.6rem var(--font-recoleta),serif}
 .shelf-list a:hover {color:var(--accent)}
-.object-study[data-object=chapel]:not(.burning){filter:grayscale(1) brightness(.35)}
-.burning {box-shadow:0 0 85px #e9771924}
 @media(max-width:760px){
   .shelves{grid-template-columns:repeat(2,minmax(0,1fr))}
   .theatre[data-world=seeker] #home h1 {font-size:14vw}
@@ -65,5 +78,3 @@
 @media(prefers-reduced-motion:reduce){
   .theatre *{animation:none!important;transition:none!important}
 }
-
-.object-study[data-object=chapel]:not(.burning) {mask-image:radial-gradient(ellipse 17% 30% at 52% 14%,transparent 40%,black 95%)}

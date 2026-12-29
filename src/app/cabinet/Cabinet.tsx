@@ -117,7 +117,7 @@ export default function Cabinet({items}:{items:Item[]}) {
       <button className="inscription min-h-11" onClick={()=>setList(!list)}>{list?"Illustrated view":"List view"} ↔</button>
     </div>
     <div className={list?"shelf-list":"shelves"}>
-      {rooms.map((r,i)=><a key={r.id} href={"#"+r.id} data-object={r.id}>
+      {rooms.map((r,i)=><a key={r.id} href={"#"+r.id} data-object={r.id} className={lit && r.id==="chapel" ? "burning" : undefined}>
         <span>{found.includes(r.id)?"✓ ":""}{list?"0"+(i+1)+" / "+r.title:r.label}</span>
       </a>)}
     </div>
