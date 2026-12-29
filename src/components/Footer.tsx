@@ -179,10 +179,10 @@ export default function Footer() {
                     aria-label={key}
                     onClick={() => advanceSequence(key)}
                     key={i}
-                    className={`text-lg min-w-0 w-11 h-11 flex items-center justify-center border-b hover:text-maiba-red ${
+                    className={`text-lg min-w-0 w-11 h-11 flex items-center justify-center hover:text-maiba-red ${
                       i < konamiIndex
-                        ? "border-maiba-red text-maiba-red"
-                        : "border-bone/30 text-malamaya"
+                        ? "text-maiba-red"
+                        : "text-malamaya"
                     } transition-colors duration-300`}
                   >
                     {key === "ArrowUp" ? "↑" : key === "ArrowDown" ? "↓" : key === "ArrowLeft" ? "←" : "→"}
